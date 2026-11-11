@@ -121,7 +121,8 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
       <a id="outlook" class="btn primary big" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
       <a id="mail" class="btn ghost big" href="#">Other / phone Mail app</a>
     </div>
-    <details>
+    <p class="hint">Signed in to more than one Gmail account? If your inbox opens instead of a new message, use "Copy and paste" just below.</p>
+    <details id="copyHelp">
       <summary>Something didn't open? Copy and paste instead</summary>
       <ol class="steps" style="margin-top:12px">
         <li><button id="copyTo" class="btn ghost" type="button">Copy "To"</button><span id="toBox" class="sel"></span></li>
@@ -260,7 +261,7 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
     $("subject").textContent=subject; $("letter").textContent=letter;
     $("mail").href="mailto:"+to+"?bcc=info%40savedpaws.com&subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(letter);
     var S=encodeURIComponent(subject),B=encodeURIComponent(letter),T=encodeURIComponent(to),BC="info%40savedpaws.com";
-    $("gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+T+"&bcc="+BC+"&su="+S+"&body="+B;
+    $("gmail").href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to="+T+"&bcc="+BC+"&su="+S+"&body="+B;
     $("yahoo").href="https://compose.mail.yahoo.com/?to="+T+"&bcc="+BC+"&subject="+S+"&body="+B;
     $("outlook").href="https://outlook.live.com/mail/0/deeplink/compose?to="+T+"&bcc="+BC+"&subject="+S+"&body="+B;
     return {to:to,subject:subject,letter:letter};
@@ -280,6 +281,7 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
   $("copySubject").addEventListener("click",function(){var b=build();copy(b.subject,$("subject"),"Subject");});
   $("copyLetter").addEventListener("click",function(){var b=build();copy(b.letter,$("letter"),"Letter");});
   $("findBtn").addEventListener("click",find);
+  $("gmail").addEventListener("click",function(){$("copyHelp").open=true;});
   $("pickU").addEventListener("change",onManual);$("pickL").addEventListener("change",onManual);
   sel.addEventListener("change",stateChanged);
   ["name","city","zip","sp"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build);});
