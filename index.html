@@ -121,7 +121,7 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
       <a id="outlook" class="btn primary big" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
       <a id="mail" class="btn ghost big" href="#">Other / phone Mail app</a>
     </div>
-    <p class="hint">Signed in to more than one Gmail account? If your inbox opens instead of a new message, use "Copy and paste" just below.</p>
+    <p class="hint">If your inbox opens instead of a new message (this can happen when you're signed in to more than one email account), use "Copy and paste" just below.</p>
     <details id="copyHelp">
       <summary>Something didn't open? Copy and paste instead</summary>
       <ol class="steps" style="margin-top:12px">
@@ -281,7 +281,7 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
   $("copySubject").addEventListener("click",function(){var b=build();copy(b.subject,$("subject"),"Subject");});
   $("copyLetter").addEventListener("click",function(){var b=build();copy(b.letter,$("letter"),"Letter");});
   $("findBtn").addEventListener("click",find);
-  $("gmail").addEventListener("click",function(){$("copyHelp").open=true;});
+  ["gmail","yahoo","outlook"].forEach(function(id){$(id).addEventListener("click",function(){$("copyHelp").open=true;});});
   $("pickU").addEventListener("change",onManual);$("pickL").addEventListener("change",onManual);
   sel.addEventListener("change",stateChanged);
   ["name","city","zip","sp"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build);});
