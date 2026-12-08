@@ -26,7 +26,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,6vw,40px);lin
 .wide{grid-column:1/-1}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
 label small{font-weight:400;color:var(--muted)}
-select,input[type=text]{font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+select,input[type=text],input[type=email]{font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
 select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
 .check input{margin-top:5px;width:18px;height:18px;accent-color:var(--gold);flex:none}
@@ -114,15 +114,16 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
 
   <section class="step" id="step3" aria-labelledby="s3" hidden>
     <h2 id="s3"><span class="num">3</span>Send your email</h2>
-    <p class="hint">Tap your email below. A new message opens with your lawmakers, the subject and the letter already filled in, plus a blind copy to Saved Paws. Just press send.</p>
+    <p class="hint">Tap the email you use. A new message opens with your lawmakers, the subject and the letter already filled in, plus a blind copy to Saved Paws. Just press send.</p>
+    <div class="grid" style="margin:0 0 14px"><label for="gacct" class="wide">Use Gmail? Your Gmail address (optional, so the message opens in the right account)<input id="gacct" type="email" autocomplete="email" placeholder="you@gmail.com"></label></div>
     <div class="sendgrid">
       <a id="gmail" class="btn primary big" href="#" target="_blank" rel="noopener">Gmail</a>
       <a id="yahoo" class="btn primary big" href="#" target="_blank" rel="noopener">Yahoo Mail</a>
       <a id="outlook" class="btn primary big" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
-      <a id="mail" class="btn ghost big" href="#">Other / phone Mail app</a>
+      <a id="mail" class="btn ghost big" href="#">Phone or computer Mail app</a>
     </div>
-    <p class="hint">If your inbox opens instead of a new message (this can happen when you're signed in to more than one email account), use "Copy and paste" just below.</p>
-    <details id="copyHelp">
+    <p class="hint">If nothing opens, or your inbox opens instead of a new message, use these four copy buttons. Paste each one into a new email, then press send.</p>
+    <details id="copyHelp" open>
       <summary>Something didn't open? Copy and paste instead</summary>
       <ol class="steps" style="margin-top:12px">
         <li><button id="copyTo" class="btn ghost" type="button">Copy "To"</button><span id="toBox" class="sel"></span></li>
@@ -234,7 +235,9 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
     pick(up,function(p){return p.ch!=="l";});
     pick(lo,function(p){return p.ch==="l";});
     var stat=$("findStatus");
-    if(chosen.length){stat.className="status";stat.textContent="Found them. Check the names below, then send your email.";$("manual").open=false;}
+    var gotU=chosen.some(function(p){return p.title===titleFor(s,"u");}), gotL=chosen.some(function(p){return p.title===titleFor(s,"l");});
+    if(chosen.length&&(!up||gotU)&&(!lo||!s[5]||gotL)){stat.className="status";stat.textContent="Found them. Check the names below, then send your email.";$("manual").open=false;}
+    else if(chosen.length){stat.className="status";stat.textContent="We found one of your lawmakers. The other seat may be vacant right now. You can still send your email, or pick the other one below.";$("manual").open=true;}
     else{stat.className="status err";stat.textContent="We found your district but not a match in our list. Please pick your lawmakers below.";$("manual").open=true;}
     renderPeople(); build();
   }
@@ -261,7 +264,7 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
     $("subject").textContent=subject; $("letter").textContent=letter;
     $("mail").href="mailto:"+to+"?bcc=info%40savedpaws.com&subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(letter);
     var S=encodeURIComponent(subject),B=encodeURIComponent(letter),T=encodeURIComponent(to),BC="info%40savedpaws.com";
-    $("gmail").href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to="+T+"&bcc="+BC+"&su="+S+"&body="+B;
+    var GA=$("gacct")?$("gacct").value.trim():""; $("gmail").href="https://mail.google.com/mail/?"+(GA&&/@/.test(GA)?"authuser="+encodeURIComponent(GA)+"&":"")+"view=cm&fs=1&tf=1&to="+T+"&bcc="+BC+"&su="+S+"&body="+B;
     $("yahoo").href="https://compose.mail.yahoo.com/?to="+T+"&bcc="+BC+"&subject="+S+"&body="+B;
     $("outlook").href="https://outlook.live.com/mail/0/deeplink/compose?to="+T+"&bcc="+BC+"&subject="+S+"&body="+B;
     return {to:to,subject:subject,letter:letter};
@@ -284,6 +287,9 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
   ["gmail","yahoo","outlook"].forEach(function(id){$(id).addEventListener("click",function(){$("copyHelp").open=true;});});
   $("pickU").addEventListener("change",onManual);$("pickL").addEventListener("change",onManual);
   sel.addEventListener("change",stateChanged);
+  if($("gacct"))$("gacct").addEventListener("input",build);
+  $("gmail").addEventListener("click",build);
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){var mm=$("mail");mm.className="btn primary big";mm.parentNode.insertBefore(mm,mm.parentNode.firstChild);}
   ["name","city","zip","sp"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build);});
   window.__spOnLeg=function(){fillManual();};
   stateChanged(); build();
