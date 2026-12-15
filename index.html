@@ -307,6 +307,7 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){var mm=$("mail");mm.className="btn primary big";mm.parentNode.insertBefore(mm,mm.parentNode.firstChild);}
   ["name","city","zip","sp"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build);});
   window.__spOnLeg=function(){fillManual();};
+  try{var qs=(new URLSearchParams(location.search).get("state")||"").toUpperCase();if(qs&&STATES.some(function(x){return x[0]===qs;}))sel.value=qs;}catch(e){}
   stateChanged(); build();
 })();
 </script>
