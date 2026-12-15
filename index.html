@@ -6,20 +6,20 @@
 <style>
 /* Layout: one narrow column, three real steps: who you are, who represents you, send. */
 :root{
-  --bg:#000000; --surface:#17161a; --fg:#f3efe6; --muted:#b5ad9d; --line:#34312b;
-  --gold:#cdab6b; --gold-strong:#dfc08a; --gold-soft:#2a241a; --on-gold:#141310; --warn:#e8a87c;
+  --bg:#ffffff; --surface:#ffffff; --fg:#1f2430; --muted:#5c5a55; --line:#E6DCC8;
+  --gold:#D1A963; --gold-strong:#8C6A1F; --gold-soft:#FFF6E6; --on-gold:#000000; --warn:#a4471c;
   --display:"Playfair Display", Georgia, "Times New Roman", serif;
   --body:"Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+body{margin:0;background:linear-gradient(180deg,#FFF3DC 0%,#FFF9EF 380px,#FBF8F2 760px,#F8F6F1 100%);min-height:100vh;color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
 .wrap{max-width:720px;margin:0 auto;padding-block:36px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:24px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-strong)}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 10px;text-wrap:balance;color:var(--gold)}
+.eyebrow{display:inline-block;align-self:flex-start;background:#000;color:#D1A963;border:2px solid #D1A963;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 10px;text-wrap:balance;color:#1f2430}
 .lede{color:var(--muted);margin:0;max-width:60ch}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;box-shadow:0 8px 22px rgba(60,40,0,.07);padding:22px;display:flex;flex-direction:column;gap:14px}
 .step h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0;display:flex;gap:12px;align-items:baseline}
 .num{font-family:var(--body);font-weight:700;font-size:14px;color:var(--on-gold);background:var(--gold);border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;flex:none;transform:translateY(-3px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
@@ -33,8 +33,8 @@ select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .btn{font:inherit;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
 .btn.primary{background:var(--gold);color:var(--on-gold)}
 .btn.primary:hover{background:var(--gold-strong);border-color:var(--gold-strong)}
-.btn.ghost{background:transparent;color:var(--fg)}
-.btn.ghost:hover{background:var(--gold-soft)}
+.btn.ghost{background:#000;color:#D1A963;border-color:#000}
+.btn.ghost:hover{background:#1f1f1f}
 .btn.big{font-size:17px;padding:16px 26px}
 .btn[disabled]{opacity:.5;cursor:wait}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -46,7 +46,7 @@ select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .person input{margin-top:4px;width:20px;height:20px;accent-color:var(--gold);flex:none}
 .person b{display:block;font-size:17px}
 .person span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.nokill{border-color:var(--gold);background:var(--gold-soft)}
+.nokill{border-color:var(--gold);background:var(--gold-soft);border-left:5px solid var(--gold)}
 details{border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
 .field{display:flex;flex-direction:column;gap:6px}
