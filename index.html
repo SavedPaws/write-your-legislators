@@ -255,16 +255,16 @@ summary{cursor:pointer;color:var(--gold-strong);font-weight:600;font-size:15px}
     var p=[];
     p.push("Dear "+greet+",");
     if(IMP){
-    p.push("My name is "+name+", and I live in "+city+", "+stn+". I am writing as your constituent. "+stn+" shelters save "+IMP+" of the dogs and cats brought into them, and I'm proud of that. I'm asking you to help improve that even more, so every healthy and treatable animal gets a home.");
+    p.push("Last year, nearly 400,000 healthy cats and dogs were euthanized in U.S. shelters. They were not sick or dangerous. Shelters simply ran out of time, space and funding.");
+    p.push("My name is "+name+", and I'm your constituent in "+city+", "+stn+". "+stn+" shelters already save "+IMP+" of the dogs and cats brought into them, and I'm proud of that. Our goal is prevention, so every healthy and treatable animal gets a home, and "+stn+" can show the rest of the country how it's done.");
     if($("sp").checked) p.push("I volunteer with Saved Paws (savedpaws.com), a nonprofit working to end the euthanasia of healthy shelter animals across the country.");
-    p.push("Across the U.S., nearly 400,000 healthy dogs and cats were euthanized in shelters last year because shelters ran out of time, space and funding. States like "+stn+" show it can be prevented.");
     p.push("I am asking you to support:\n\n\u2022 New state funding for spay and neuter, with a focus on stray animals and TNR with care, so fewer animals enter shelters in the first place.\n\u2022 Policies and resources that give shelters and rescues the time and support to find homes for every healthy and treatable animal.");
     p.push("Will you support legislation or budget funding for these programs this session? I would appreciate hearing where you stand.");
     } else {
 
-    p.push("My name is "+name+", and I live in "+city+", "+stn+". I am writing as your constituent to ask you to invest in prevention, so healthy, adoptable cats and dogs in "+stn+" get homes instead of being euthanized.");
+    p.push("Last year, nearly 400,000 healthy cats and dogs were euthanized in U.S. shelters. They were not sick or dangerous. Shelters simply ran out of time, space and funding.");
+    p.push("My name is "+name+", and I'm your constituent in "+city+", "+stn+". Our goal is prevention, to drastically reduce that number in the years ahead, and "+stn+" can help lead the way.");
     if($("sp").checked) p.push("I volunteer with Saved Paws (savedpaws.com), a nonprofit working to end the euthanasia of healthy shelter animals across the country.");
-    p.push("Last year, nearly 400,000 healthy dogs and cats were euthanized in U.S. shelters. They were not sick. Shelters ran out of time, space and funding. Most of these deaths can be prevented, and prevention starts with you.");
     var ask="I am asking you to support:\n\n\u2022 New state funding for low-cost spay and neuter, with a focus on stray animals and TNR with care, so fewer animals enter shelters in the first place.";
     if(s&&s[0]==="CA") ask+="\n\u2022 Prison animal programs like Wiley's Wish, where incarcerated people care for and train shelter dogs so they can be adopted. These programs save lives and give participants real skills.";
     ask+="\n\u2022 Policies and resources that give shelters and rescues the time to find homes for healthy animals instead of euthanizing them.";
